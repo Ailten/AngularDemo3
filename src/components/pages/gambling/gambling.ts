@@ -16,17 +16,6 @@ export class Gambling {
     '🍋🍒🔔🍇🍉⭐🍋🍒💎🍇🍒7️⃣🍉🍋🔔🍒🍇⭐🍋🍉',  // wheel 2.
     '🍇🍉🍒🍋⭐🔔🍇🍒🍉💎🍋🍒7️⃣🍇🔔🍉🍋🍒⭐🍇'   // wheel 3.
   ]);
-  // array of every gain can be score.
-  charactersGains = signal([
-    {char: '🍒', gain: 2},
-    {char: '🍋', gain: 3},
-    {char: '🍉', gain: 4},
-    {char: '🍇', gain: 5},
-    {char: '🔔', gain: 8},
-    {char: '⭐', gain: 12},
-    {char: '💎', gain: 25},
-    {char: '7️⃣', gain: 50},
-  ]);
   // how many character on a single wheel.
   lengthWheel = computed<number>(() => this.getLengthAsciiEmoji(this.charactersWheel()[0]) );
 
@@ -58,16 +47,12 @@ export class Gambling {
     // debug second diago.
     //rngs = [18,0,2];
 
-    console.log(`rng : ${rngs}`);
-    console.log(`--- : ${rngs.map((n, i) => this.getAsciiEmoji(
-      this.charactersWheel()[i], n
-    ))}`);
-    console.log(`--- : ${rngs.map((n, i) => this.getAsciiEmoji(
-      this.charactersWheel()[i], (n+1) % this.lengthWheel()
-    ))}`);
-    console.log(`--- : ${rngs.map((n, i) => this.getAsciiEmoji(
-      this.charactersWheel()[i], (n+2) % this.lengthWheel()
-    ))}`);
+    // debug result spin.
+    console.log(`rng : ${rngs}\n`+
+      `--- : ${rngs.map((n, i) => this.getAsciiEmoji( this.charactersWheel()[i], n ))}\n`+
+      `--- : ${rngs.map((n, i) => this.getAsciiEmoji( this.charactersWheel()[i], (n+1) % this.lengthWheel() ))}\n`+
+      `--- : ${rngs.map((n, i) => this.getAsciiEmoji( this.charactersWheel()[i], (n+2) % this.lengthWheel() ))}`
+    );
 
     // set to signal.
     this.poolsResults.set(rngs);
@@ -79,7 +64,7 @@ export class Gambling {
 
     // verify if pull is scoring.
     this.verifyScoring()
-      .then(() => {
+      .then(() => {  // "then" to force wait end execution (wait longer if animation gain money).
 
         // when verify scoring is end, re-allow to execute another spin.
         this.isWheelSpinning.set(false);
@@ -102,141 +87,99 @@ export class Gambling {
 
   // ------------> Scoring.
 
-  money = signal(100)
+  // array of every gain can be score.
+  charactersGains = signal([
+    {char: '🍒', gain: 2},
+    {char: '🍋', gain: 3},
+    {char: '🍉', gain: 4},
+    {char: '🍇', gain: 5},
+    {char: '🔔', gain: 8},
+    {char: '⭐', gain: 12},
+    {char: '💎', gain: 25},
+    {char: '7️⃣', gain: 50},
+  ]);
+  // line to check to verify if it's a gain.
+  linesGainCheck = signal([
+    [0,0,0],  // lines.
+    [1,1,1],
+    [2,2,2],
+    [0,1,2],  // diagonals.
+    [2,1,0],
+  ]);
+  // money own by user.
+  money = signal(100);
+
+  // bool for eatch character html (is class high-light, for animation css).
+  isHighLight = signal([
+    signal( Array.apply(null, Array(this.lengthWheel() + 2)).map(_ => signal(false)) ),
+    signal( Array.apply(null, Array(this.lengthWheel() + 2)).map(_ => signal(false)) ),
+    signal( Array.apply(null, Array(this.lengthWheel() + 2)).map(_ => signal(false)) ),
+  ]);
 
   async verifyScoring(){
     let isScoring = false;
 
-    // check lines.
-    [0, 1, 2].forEach((i) => {
+    // check lines (verify if contain a gain).
+    this.linesGainCheck().forEach((lineGain) => {
 
-      // get a list of all char from a line.
-      let charPools = this.poolsResults()
-        .map((v, j) => {
-          return this.getAsciiEmoji(
-            this.charactersWheel()[j], 
-            (v + i) % this.lengthWheel()
+      // get chars to check (for a line).
+      let chars = lineGain.map((indexChar, indexWheel) => {
+        let wheelPos = this.poolsResults()[indexWheel];          // get wheel index position (result fo spin).
+        let indexCharCheck = wheelPos + indexChar;               // get index of cahr to check (in wheel).
+        let indexCharMod = indexCharCheck % this.lengthWheel();  // modulo for overange (last 2 char).
+        let char = this.getAsciiEmoji(                           // get character from wheel.
+          this.charactersWheel()[indexWheel],
+          indexCharMod
+        );
+        return {                       // return obj, character from wheel and index character in wheel. 
+          char: char, 
+          indexChar: indexCharCheck,
+        };
+      });
+
+      // check if chars lines are the same.
+      if(chars[0].char === chars[1].char && chars[0].char === chars[2].char){
+
+        // set css animation (character scale).
+        chars.forEach((c, i) => {
+          this.isHighLight()[i]()[c.indexChar].set(true);  // set class css anime.
+          setTimeout(() => {
+            this.isHighLight()[i]()[c.indexChar].set(false);  // remove class (end css anime).
+          }, 0.4 * 1000);
+        });
+
+        // increase money.
+        let scoreFind = this.charactersGains().find((scoreRef) => {
+          return this.getAsciiEmoji(scoreRef.char, 0) === chars[0].char;
+        })
+        if(scoreFind != undefined){
+          this.money.update((v) => v + scoreFind.gain);  // increase money.
+
+          // debug score made.
+          console.log(`Gain !\n`+
+            `3 * ${scoreFind.char} => +${scoreFind.gain}`
           );
-        });
 
-      // check if the line is same char.
-      if(this.isSameChar(charPools)){
+          isScoring = true;  // note, a line is scoring in this spin.
 
-        this.poolsResults().forEach((v, j) => {
-
-          let domChar = document.querySelector(`.gambling-bool[data-index-wheel="${j}"] .gambling-character[data-char-index="${(v + i)}"]`);
-          (domChar as HTMLElement).classList.add('high-light');
-
-          // increase money.
-          let scoreFind = this.charactersGains().find((scoreRef) => {
-            return this.getAsciiEmoji(scoreRef.char, 0) === charPools[0];
-          })
-          if(scoreFind != undefined){
-            this.money.update((v) => v + scoreFind.gain);
-          }
-          
-          isScoring = true;
-
-        });
+        }
 
       }
 
     });
 
-    // check diagonal.
-    let charUpLeft = this.getAsciiEmoji(this.charactersWheel()[0], this.poolsResults()[0]);
-    let charBotLeft = this.getAsciiEmoji(this.charactersWheel()[0], (this.poolsResults()[0] + 2) % this.lengthWheel());
-    let charCenter = this.getAsciiEmoji(this.charactersWheel()[1], (this.poolsResults()[1] + 1) % this.lengthWheel());
-    if(
-      charUpLeft === charCenter &&
-      charUpLeft === this.getAsciiEmoji(this.charactersWheel()[2], (this.poolsResults()[2] + 2) % this.lengthWheel())
-    ){
-
-      // set anime css.
-      Array.prototype.forEach.call(
-        document.querySelectorAll(
-          `.gambling-bool[data-index-wheel="0"] .gambling-character[data-char-index="${(this.poolsResults()[0])}"], `+
-          `.gambling-bool[data-index-wheel="1"] .gambling-character[data-char-index="${(this.poolsResults()[1] + 1)}"], `+
-          `.gambling-bool[data-index-wheel="2"] .gambling-character[data-char-index="${(this.poolsResults()[2] + 2)}"]`
-        ),
-        domChar => {
-          (domChar as HTMLElement).classList.add('high-light');
-        }
-      );
-
-      // increase money.
-      let scoreFind = this.charactersGains().find((scoreRef) => {
-        return this.getAsciiEmoji(scoreRef.char, 0) === charUpLeft;
-      })
-      if(scoreFind != undefined){
-        this.money.update((v) => v + scoreFind.gain);
-      }
-          
-      isScoring = true;
-    }
-
-    if(
-      charBotLeft === charCenter &&
-      charBotLeft === this.getAsciiEmoji(this.charactersWheel()[2], this.poolsResults()[2])
-    ){
-
-      // set anime css.
-      Array.prototype.forEach.call(
-        document.querySelectorAll(
-          `.gambling-bool[data-index-wheel="0"] .gambling-character[data-char-index="${(this.poolsResults()[0] + 2)}"], `+
-          `.gambling-bool[data-index-wheel="1"] .gambling-character[data-char-index="${(this.poolsResults()[1] + 1)}"], `+
-          `.gambling-bool[data-index-wheel="2"] .gambling-character[data-char-index="${(this.poolsResults()[2])}"]`
-        ),
-        domChar => {
-          (domChar as HTMLElement).classList.add('high-light');
-        }
-      );
-
-      // increase money.
-      let scoreFind = this.charactersGains().find((scoreRef) => {
-        return this.getAsciiEmoji(scoreRef.char, 0) === charUpLeft;
-      })
-      if(scoreFind != undefined){
-        this.money.update((v) => v + scoreFind.gain);
-      }
-          
-      isScoring = true;
-    }
-
     // if find a score, wait end anime to allow new spin.
     if(isScoring){
 
-      // force wait.
+      // force wait (end anime scale character), for allow next spin.
       await new Promise((resolve) => {
         setTimeout(() => {
-
-          // remove every 'high-light' class.
-          Array.prototype.forEach.call(
-            document.getElementsByClassName('gambling-character'),
-            charDom => {
-              if((charDom as HTMLElement).classList.contains('high-light'))
-                (charDom as HTMLElement).classList.remove('high-light');
-            }
-          );
-
           resolve(null);
         }, 0.4 * 1000);
       });
 
     }
 
-  }
-
-  isSameChar(arr: string[]): boolean{
-
-    if(arr.length <= 1)
-      return true;
-    let firstStr = arr[0];
-    for(let i=1; i<arr.length; i++){
-      if(arr[i] != firstStr)
-        return false;
-    }
-    return true;
   }
 
 }

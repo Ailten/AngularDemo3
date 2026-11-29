@@ -10,6 +10,7 @@
             [poolsResults]="poolsResults()"
             [lengthWheel]="lengthWheel()"
             (wheelEndSpinning)="wheelEndSpinning()"
+            [isHighLight]="isHighLight()"
         ></app-gamblin-screen>
         
         <app-gambling-input 
@@ -17,10 +18,11 @@
             [(isWheelSpinning)]="isWheelSpinning"
         ></app-gambling-input>
 
-    </div>
 
-    <div class="block-exo">
-        money : {{money()}}
+        <div class="gambling-money">
+            money : {{money()}}
+        </div>
+
     </div>
     
 </div>

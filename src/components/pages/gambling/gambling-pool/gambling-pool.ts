@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, computed, effect, input, model, untracked } from '@angular/core';
+import { AfterViewInit, Component, computed, effect, input, model, untracked, WritableSignal } from '@angular/core';
 
 @Component({
   selector: 'app-gambling-pool',
@@ -20,6 +20,8 @@ export class GamblingPool{
 
   // position wheel after spin (css translate Y).
   positionWheel = computed<number>(() => this.resultPool() * 100 * -1 );
+
+  isHighLight = input<WritableSignal<boolean>[]>([])
 
   // characters on a wheel (printable).
   charactersWheelAscii = computed<string[]>(() => {

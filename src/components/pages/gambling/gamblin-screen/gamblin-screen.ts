@@ -1,4 +1,4 @@
-import { Component, effect, input, output, signal } from '@angular/core';
+import { Component, effect, input, model, output, signal, WritableSignal } from '@angular/core';
 import { GamblingPool } from '../gambling-pool/gambling-pool';
 
 @Component({
@@ -20,6 +20,8 @@ export class GamblinScreen {
 
   // call when all wheel end spining.
   wheelEndSpinning = output();
+
+  isHighLight = input<WritableSignal<WritableSignal<boolean>[]>[]>([]);
 
   constructor() {
 

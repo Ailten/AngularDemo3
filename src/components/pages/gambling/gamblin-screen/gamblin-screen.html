@@ -9,6 +9,7 @@
                 [(isSpinning)]="isSpinning()[i]"
                 [spinningTime]="(i+1) / poolsResults().length * timeFullSpin()"
                 [dataIndexWheel]="i"
+                [isHighLight]="isHighLight()[i]()"
             ></app-gambling-pool>
         }
     </div>

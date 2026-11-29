@@ -1,9 +1,13 @@
 
-<div class="gambling-bool" [class.spin]="isSpinning()" [attr.data-index-wheel]="dataIndexWheel()">
+<div class="gambling-bool" 
+    [class.spin]="isSpinning()" 
+    [attr.data-index-wheel]="dataIndexWheel()"
+>
     <div>
         @for(character of charactersWheelAscii(); track $index){
             <div class="gambling-character" 
-                [attr.data-char-index]="$index">
+                [attr.data-char-index]="$index"
+                [class.high-light]="isHighLight()[$index]()">
                 {{character}}
             </div>
         }
