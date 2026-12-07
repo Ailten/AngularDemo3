@@ -30,7 +30,7 @@
         </div>
 
         <div class="input-line submit-line">
-            <input type="submit" value="Ajout"/>
+            <input type="submit" value="Ajout" [disabled]="!articleForm().valid()"/>
         </div>
 
     </form>

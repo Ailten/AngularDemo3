@@ -9,6 +9,7 @@
             <th>Price / u</th>
             <th>Price</th>
             <th>Quantity</th>
+            <th>+/-</th>
             <th>Action</th>
         </tr>
 
@@ -23,7 +24,11 @@
                 <td>{{article.price * article.quantity | currency: 'EUR'}}</td>
                 <td>{{article.quantity}}</td>
                 <td>
-                    <button (click)="deleteArticle($index)">Delete</button>
+                    <button (click)="decrementQuantityArticle.emit(article)">-</button>
+                    <button (click)="incrementQuantityArticle.emit(article)">+</button>
+                </td>
+                <td>
+                    <button (click)="removeArticle.emit(article)">Delete</button>
                 </td>
             </tr>
         }

@@ -19,4 +19,11 @@ export class Exo8 {
     this.articleService.add($event);
   }
 
+  decrementQuantityArticle(article: ArticleQuantity){
+    this.articleService.decrementQuantityArticle(article);
+  }
+  incrementQuantityArticle(article: ArticleQuantity){
+    this.articleService.incrementQuantityArticle(article);
+  }
+
 }

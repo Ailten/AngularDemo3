@@ -1,0 +1,25 @@
+
+<h2>exo 9.1</h2>
+
+<div>
+
+    <div class="block-exo">
+
+        <form (submit)="submitLoginUser($event)">
+            <label for="login">login :</label>
+            <input id="login" name="login" [(ngModel)]="login"/>
+            <br/>
+            <label for="password">password :</label>
+            <input id="password" name="password" [(ngModel)]="password" type="password"/>
+            <br/>
+            <input type="submit" value="LogIn"/>
+        </form>
+
+    </div>
+
+
+    @if (isUserLog()) {
+        <p>hello {{ userLog()?.login }} !</p>
+    }
+
+</div>

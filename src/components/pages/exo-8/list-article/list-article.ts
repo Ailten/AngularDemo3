@@ -19,12 +19,7 @@ export class ListArticle {
     return this.articleList().reduce((acc, e) => acc + e.price, 0);
   });
 
-  deleteArticle($event: number){
-
-    let articleToRemove = this.articleList()[$event];
-
-    this.removeArticle.emit(articleToRemove);
-
-  }
+  decrementQuantityArticle = output<ArticleQuantity>();
+  incrementQuantityArticle = output<ArticleQuantity>();
 
 }

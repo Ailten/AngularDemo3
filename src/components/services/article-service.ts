@@ -32,4 +32,25 @@ export class ArticleService {
     );
   }
 
+  decrementQuantityArticle(article: ArticleQuantity){
+    this.articles.update((articlesList) =>
+      articlesList.map((a) => {
+        if (a === article){
+          a.quantity -= 1;
+        }
+        return a;
+      }).filter((a) => a.quantity >= 1)
+    );
+  }
+  incrementQuantityArticle(article: ArticleQuantity){
+    this.articles.update((articlesList) => 
+      articlesList.map((a) => {
+        if (a === article){
+          a.quantity += 1;
+        }
+        return a;
+      })
+    );
+  }
+
 }

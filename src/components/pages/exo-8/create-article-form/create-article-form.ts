@@ -27,6 +27,8 @@ export class CreateArticleForm {
         let article: ArticleQuantity = this.articleModel();
 
         console.log(article);
+        // other way to get object submited (by event submit).
+        //console.log($event().value());
 
         // send back to the parent component.
         this.sendArticle.emit(article);

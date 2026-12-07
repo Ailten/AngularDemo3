@@ -22,7 +22,10 @@
 
         <app-list-article 
             [articleList]="articleService.articles()" 
-            (removeArticle)="articleService.remove($event)">
+            (removeArticle)="articleService.remove($event)"
+            (decrementQuantityArticle)="decrementQuantityArticle($event)"
+            (incrementQuantityArticle)="incrementQuantityArticle($event)"
+        >
         </app-list-article>
 
     </div>
