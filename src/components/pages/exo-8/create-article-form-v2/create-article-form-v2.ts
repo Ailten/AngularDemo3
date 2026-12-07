@@ -9,6 +9,8 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 })
 export class CreateArticleFormV2 {
 
+  // form V2.
+
   private readonly _formBuilder = inject(FormBuilder);  // inject form builder. (need import ReactiveFormsModule).
 
   articleForm: FormGroup = this._formBuilder.group({  // make an object to map every input form.

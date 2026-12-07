@@ -9,6 +9,8 @@ import { form, FormField, FormRoot, minLength, required } from '@angular/forms/s
 })
 export class CreateArticleForm {
 
+  // form V3.
+
   articleModel = signal<ArticleQuantity>({ 
     name: '', 
     price: 1.0,

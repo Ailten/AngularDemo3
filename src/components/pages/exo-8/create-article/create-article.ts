@@ -9,6 +9,8 @@ import { FormsModule } from '@angular/forms';
 })
 export class CreateArticle {
 
+  // form V1.
+
   nameArticle = signal<string>('');
   priceArticle = signal<number>(1.0);
   quantityArticle = signal<number>(1);
