@@ -19,24 +19,10 @@
         <div class="input-line">
             <label for="price-article">price :</label>
             <input id="price-article" formControlName="price"/>
-  
-            @if(
-                articleForm.get('price')?.hasError('required') && 
-                articleForm.get('price')?.touched
-            ){
-                <span class="error">price is required !</span>
-            }
         </div>
         <div class="input-line">
             <label for="quantity-article">quantity :</label>
             <input id="quantity-article" formControlName="quantity"/>
-  
-            @if(
-                articleForm.get('quantity')?.hasError('required') && 
-                articleForm.get('quantity')?.touched
-            ){
-                <span class="error">quantity is required !</span>
-            }
         </div>
 
         <div class="input-line submit-line">
