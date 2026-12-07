@@ -13,7 +13,9 @@ input{
     text-align: right;
 }
 
-.submit-line > button{
+.submit-line > button,
+.submit-line > input[type="submit"]
+{
     width: 100%;
 }
 

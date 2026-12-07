@@ -10,7 +10,7 @@ import { FormsModule } from '@angular/forms';
 export class CreateArticle {
 
   nameArticle = signal<string>('');
-  priceArticle = signal<number>(0);
+  priceArticle = signal<number>(1.0);
   quantityArticle = signal<number>(1);
 
 
@@ -28,7 +28,7 @@ export class CreateArticle {
 
     // reset signal (for input html).
     this.nameArticle.set('');
-    this.priceArticle.set(0);
+    this.priceArticle.set(1.0);
     this.quantityArticle.set(1);
 
     console.log(article);

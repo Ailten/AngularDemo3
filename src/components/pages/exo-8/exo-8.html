@@ -9,7 +9,11 @@
         <app-create-article 
             (sendArticle)="addArticle($event)">
         </app-create-article>
-        <!-- V2 : with [(NgModel)], map input by input. -->
+        <!-- V2 : with FormGroup, obj form with parameters. -->
+        <app-create-article-form-v2 
+            (sendArticle)="addArticle($event)">
+        </app-create-article-form-v2>
+        <!-- V3 : with FormField, obj form with model. -->
         <app-create-article-form 
             (sendArticle)="addArticle($event)">
         </app-create-article-form>

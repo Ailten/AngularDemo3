@@ -1,0 +1,47 @@
+
+<div class="form-create-article-container">
+
+    <form [formGroup]="articleForm" (submit)="createArticle($event)">
+
+        <h3>create article (FormGroup)</h3>
+
+        <div class="input-line">
+            <label for="name-article">name :</label>
+            <input id="name-article" formControlName="name"/>
+  
+            @if(
+                articleForm.get('name')?.hasError('required') && 
+                articleForm.get('name')?.touched
+            ){
+                <span class="error">name is required !</span>
+            }
+        </div>
+        <div class="input-line">
+            <label for="price-article">price :</label>
+            <input id="price-article" formControlName="price"/>
+  
+            @if(
+                articleForm.get('price')?.hasError('required') && 
+                articleForm.get('price')?.touched
+            ){
+                <span class="error">price is required !</span>
+            }
+        </div>
+        <div class="input-line">
+            <label for="quantity-article">quantity :</label>
+            <input id="quantity-article" formControlName="quantity"/>
+  
+            @if(
+                articleForm.get('quantity')?.hasError('required') && 
+                articleForm.get('quantity')?.touched
+            ){
+                <span class="error">quantity is required !</span>
+            }
+        </div>
+
+        <div class="input-line submit-line">
+            <input type="submit" value="Ajout"/>
+        </div>
+        
+    </form>
+</div>
