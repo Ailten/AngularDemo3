@@ -19,10 +19,12 @@
 
 
     @if (isUserLog()) {
-        <p>hello {{ userLog()?.login }} !</p>
-        <button (click)="logOut()">LogOut</button>
+        <div class="block-exo ">
+            <div class="user-log">
+                <p>hello {{ userLog()?.login }} !</p>
+                <button (click)="logOut()">LogOut</button>
+            </div>
+        </div>
     }
-
-    <!-- Json local for users -->
 
 </div>

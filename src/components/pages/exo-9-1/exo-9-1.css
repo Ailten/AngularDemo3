@@ -1,0 +1,25 @@
+
+form,
+.user-log
+{
+    border: 1px rgb(180, 180, 180) solid;
+    border-radius: 10px;
+    width: fit-content;
+    padding: 20px;
+}
+
+input[name],
+label
+{
+    width: calc(100% - 40px);
+    display: inline-block;
+}
+
+input[type="submit"]{
+    width: calc(100% - 12px);
+    margin-top: 20px;
+}
+
+input{
+    margin: 5px;
+}
