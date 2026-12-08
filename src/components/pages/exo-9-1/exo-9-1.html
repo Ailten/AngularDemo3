@@ -27,4 +27,24 @@
         </div>
     }
 
+    <div class="block-exo">
+
+        <form (submit)="submitCreateUser($event)">
+            <label for="login-create-user">login :</label>
+            <input id="login-create-user" name="login" [(ngModel)]="loginCreateUser"/>
+            <br/>
+            <label for="password-create-user">password :</label>
+            <input id="password-create-user" name="password" [(ngModel)]="passwordCreateUser" type="password"/>
+            <br/>
+            <input type="submit" value="Create Acount"/>
+        </form>
+
+    </div>
+
+    <!-- render all users -/->
+    @for(user of allUsers(); track $index){
+        <p>{{ user.login }}</p>
+    }
+    -->
+
 </div>

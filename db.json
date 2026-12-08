@@ -1,16 +1,20 @@
 {
-    "user": [
-        {
-            "login": "test1234",
-            "password": "test1234"
-        },
-        {
-            "login": "admin123",
-            "password": "test1234"
-        },
-        {
-            "login": "ABC",
-            "password": "ABC"
-        }
-    ]
+  "user": [
+    {
+      "login": "test1234",
+      "password": "test1234",
+      "id": "rcLgnAG_fqA"
+    },
+    {
+      "login": "admin123",
+      "password": "test1234",
+      "id": "JxrmejSwmDA"
+    },
+    {
+      "login": "test",
+      "password": "test",
+      "id": "XgQQKoAbF1s"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }
