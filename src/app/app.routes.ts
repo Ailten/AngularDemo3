@@ -14,6 +14,7 @@ import { Exo8 } from '../components/pages/exo-8/exo-8';
 import { Gambling } from '../components/pages/gambling/gambling';
 import { Exo91 } from '../components/pages/exo-9-1/exo-9-1';
 import { Exo92 } from '../components/pages/exo-9-2/exo-9-2';
+import { isUserLogGuard } from '../components/guards/is-user-log-guard';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -33,7 +34,7 @@ export const routes: Routes = [
             { path: 'exo-7', component: Exo7 },
             { path: 'exo-8', component: Exo8 },
             { path: 'exo-9-1', component: Exo91 },
-            { path: 'exo-9-2', component: Exo92 },
+            { path: 'exo-9-2', component: Exo92 , canActivate: [isUserLogGuard]},
         ],
     },
 

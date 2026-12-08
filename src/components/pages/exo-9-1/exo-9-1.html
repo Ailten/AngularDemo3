@@ -20,6 +20,9 @@
 
     @if (isUserLog()) {
         <p>hello {{ userLog()?.login }} !</p>
+        <button (click)="logOut()">LogOut</button>
     }
+
+    <!-- Json local for users -->
 
 </div>

@@ -30,4 +30,8 @@ export class Exo91 {
 
   }
 
+  logOut(){
+    this._userLoginService.logOut();
+  }
+
 }

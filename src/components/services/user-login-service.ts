@@ -1,3 +1,4 @@
+import { httpResource } from '@angular/common/http';
 import { computed, Injectable, signal } from '@angular/core';
 
 @Injectable({
@@ -9,26 +10,20 @@ export class UserLoginService {
 
   isUserLog = computed<boolean>(() => this.userLog() != undefined);
 
-  allUsers = signal<UserModel[]>([
-    {
-      login: "test1234",
-      password: "test1234"
-    },
-    {
-      login: "admin123",
-      password: "test1234"
-    }
-  ]);
+  allUsers = httpResource<UserModel[]>(() => "http://localhost:3000/user");
 
   tryLog(login: string, password: string){
 
-    let userFind = this.allUsers().find((u) => u.login === login && u.password === password);
+    let userFind = this.allUsers.value()?.find((u) => u.login === login && u.password === password);
 
     this.userLog.set(userFind);
 
   }
 
   logOut(){
+
+    console.log(this.allUsers.value());
+
     this.userLog.set(undefined);
   }
 
