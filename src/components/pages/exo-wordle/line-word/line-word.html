@@ -1,0 +1,11 @@
+
+
+<div class="line">
+    @for(charObj of wordLine().chars; track $index){
+        <div class="char" 
+            [style.background-color]="charObj.color"
+        >
+        {{ charObj.char | uppercase }}
+        </div>
+    }
+</div>

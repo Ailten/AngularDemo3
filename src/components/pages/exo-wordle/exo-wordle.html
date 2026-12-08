@@ -1,0 +1,23 @@
+
+<h2>exo wordle</h2>
+
+<div>
+
+    <div class="block-exo">
+        @for(wordTry of wordsTry(); track $index){
+            <app-line-word
+                [wordLine]="wordTry"
+            ></app-line-word>
+        }
+    </div>
+
+    <div class="block-exo">
+        <app-input-word
+            (sendWord)="tryAWord($event)"
+        ></app-input-word>
+    </div>
+
+    <button (click)="newGame()">New Game</button>
+
+</div>
+

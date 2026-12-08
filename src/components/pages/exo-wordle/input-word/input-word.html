@@ -1,0 +1,5 @@
+
+<div>
+    <input type="text" [(ngModel)]="word" (keydown.enter)="validateWord()" [class.is-error]="isError()">
+    <button (click)="validateWord()">Try</button>
+</div>

@@ -15,6 +15,7 @@ import { Gambling } from '../components/pages/gambling/gambling';
 import { Exo91 } from '../components/pages/exo-9-1/exo-9-1';
 import { Exo92 } from '../components/pages/exo-9-2/exo-9-2';
 import { isUserLogGuard } from '../components/guards/is-user-log-guard';
+import { ExoWordle } from '../components/pages/exo-wordle/exo-wordle';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -35,6 +36,7 @@ export const routes: Routes = [
             { path: 'exo-8', component: Exo8 },
             { path: 'exo-9-1', component: Exo91 },
             { path: 'exo-9-2', component: Exo92 , canActivate: [isUserLogGuard]},
+            { path: 'exo-wordle', component: ExoWordle },
         ],
     },
 
