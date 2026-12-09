@@ -1,0 +1,22 @@
+
+
+@if(pokemonDetails()){
+    @let pokemonDetailsNN = pokemonDetails()!;
+
+    <div class="pokemon-name">
+        <app-pokemon-span
+            [text]="pokemonDetailsNN.name"
+        ></app-pokemon-span>
+    </div>
+
+    <!-- TODO : print type, stats, ...-->
+
+}
+@else {
+
+    <h3 class="loading-message">
+        <app-pokemon-span [text]="'selectionnez un pokemon'">
+        </app-pokemon-span>
+    </h3>
+
+}

@@ -1,0 +1,37 @@
+
+.pokedex-container{
+    width: 80%;
+    height: calc(40% + 20px);
+    margin: auto;
+    background-color: #ffff85;
+    border: 2px solid red;
+    border-radius: 12px;
+    padding: 5px;
+}
+
+
+/* loading */
+.loading-message{
+    text-align: center;
+    font-size: 50px;
+}
+
+
+/* pokedex block */
+*:has(> app-pokedex-page),
+*:has(> app-pokemon-details)
+{
+    display: flex;
+}
+app-pokedex-page,
+app-pokedex-details
+{
+    width: 50%;
+    height: stretch;
+    display: inline-block;
+
+    /* background-color: #ffffff57; */
+    border-radius: 5px;
+    padding: 5px;
+}
+

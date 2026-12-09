@@ -17,6 +17,7 @@ import { Exo92 } from '../components/pages/exo-9-2/exo-9-2';
 import { isUserLogGuard } from '../components/guards/is-user-log-guard';
 import { ExoWordle } from '../components/pages/exo-wordle/exo-wordle';
 import { ExoObservable } from '../components/pages/exo-observable/exo-observable';
+import { Pokedex } from '../components/pages/pokedex/pokedex';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -39,6 +40,7 @@ export const routes: Routes = [
             { path: 'exo-9-2', component: Exo92 , canActivate: [isUserLogGuard]},
             { path: 'exo-wordle', component: ExoWordle },
             { path: 'exo-observable', component: ExoObservable },
+            { path: 'exo-pokedex', component: Pokedex },
         ],
     },
 

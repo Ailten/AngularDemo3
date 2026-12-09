@@ -1,0 +1,28 @@
+
+
+.pokemon-font-container{
+    position: relative;
+}
+
+
+/* pokemon font */
+@font-face {
+    font-family: Pokemon;
+    src: url(http://localhost:4200/font/Pokemon/Pokemon.ttf);
+}
+.pokemon-font {
+    font-family: Pokemon;
+    color: yellow;
+    /*position: absolute;*/
+}
+@font-face {
+    font-family: Pokemon-Border;
+    src: url(http://localhost:4200/font/Pokemon/Pokemon.woff2);
+}
+.pokemon-font-border {
+    font-family: Pokemon-Border;
+    color: red;
+    position: absolute;
+    /*top: 0;*/
+    left: 0;
+}

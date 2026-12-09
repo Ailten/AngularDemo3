@@ -1,0 +1,39 @@
+
+.pokemon-tile{
+    width: calc(100% / 3 - 8px);
+    aspect-ratio: 1;
+    display: inline-block;
+
+    border: 1px solid red;
+    border-radius: 5px;
+    margin: 3px;
+
+    background-size: 100%;
+    background-color: rgba(255, 255, 255, 0.425);
+    background-position: 50% 50%;
+}
+.pokemon-tile:hover{
+    background-color: rgb(255, 255, 82);
+    background-size: 120%;
+}
+
+.pokemon-name{
+    font-size: 1.4vw;
+    text-align: center;
+    margin-top: 5px;
+}
+
+
+.page-nav{
+    width: 95%;
+    margin: auto;
+}
+.page-nav > input[type="button"].nav-page{
+    width: 20%;
+    /*color: red;
+    background-color: rgb(216, 216, 86);*/
+}
+.page-nav > div{
+    width: 60%;
+    display: inline-block;
+}

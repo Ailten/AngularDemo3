@@ -1,0 +1,40 @@
+
+
+<div>
+    @for (pokemon of pokemonsPage().results; track $index) {
+        
+        <!-- [style.background-image]="pokemon.sprite" -->
+        <div class="pokemon-tile"
+            [style.background-image]="`url(${pokemon.details?.sprites?.front_default})`"
+            (click)="selectAPokemon.emit(pokemon.details ?? pokemon.url)"
+        >
+
+            <div class="pokemon-name">
+                <app-pokemon-span
+                    [text]="pokemon.name"
+                ></app-pokemon-span>
+            </div>
+
+        </div>
+
+    }
+
+    <div class="page-nav">
+        <input 
+            type="button" 
+            value="<" 
+            class="previous nav-page" 
+            [disabled]="pokemonsPage().previous == null"
+            (click)="changePage.emit(pokemonsPage().previous!)"
+        />
+        <div></div>
+        <input 
+            type="button" 
+            value=">" 
+            class="next nav-page" 
+            [disabled]="pokemonsPage().next == null"
+            (click)="changePage.emit(pokemonsPage().next!)"
+        />
+    </div>
+
+</div>

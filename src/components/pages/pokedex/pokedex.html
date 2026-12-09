@@ -1,0 +1,34 @@
+
+
+<h2>pokedex</h2>
+
+
+<div class="pokedex-container">
+    
+    @if(pokemonsPage()){
+        @let pokemonsPageNN = pokemonsPage()!;
+
+        <!-- menu page -->
+        <app-pokedex-page
+            [pokemonsPage]="pokemonsPageNN"
+            (selectAPokemon)="selectAPokemonByUrl($event)"
+            (changePage)="changePage($event)"
+        >
+        </app-pokedex-page>
+
+        <!-- details -->
+        <app-pokedex-details
+            [pokemonDetails]="pokemonDetails()"
+        >
+        </app-pokedex-details>
+
+
+    }@else {
+        <!-- if pokemonsPage is undefined (still loading from api). -->
+        <h3 class="loading-message">
+            <app-pokemon-span [text]="'loading ...'">
+            </app-pokemon-span>
+        </h3>
+    }
+
+</div>

@@ -36,6 +36,7 @@ export class Nav implements OnInit{
       {route: 'exercices/exo-9-2' , name:'exo 9.2'},
       {route: 'exercices/exo-wordle' , name:'exo wordle'},
       {route: 'exercices/exo-observable' , name:'exo observable'},
+      {route: 'exercices/exo-pokedex' , name:'pokedex'},
 
       {route: 'gambling'   , name:'gambling'},
     ];
