@@ -1,4 +1,8 @@
 
+interface Word{
+  name: string
+}
+
 interface WordLine{
     name: string,
     chars: CharWordColor[]

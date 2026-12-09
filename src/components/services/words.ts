@@ -2,10 +2,6 @@ import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { firstValueFrom, Observable } from 'rxjs';
 
-interface Word{
-  name: string
-}
-
 @Injectable({
   providedIn: 'root',
 })
@@ -13,10 +9,16 @@ export class Words {
 
   private readonly _http = inject(HttpClient);
 
+  
   // get a word (observable).
-  //getByNameObservable(w: string): Observable<Word | null> {
-  //  return this._http.get<Word|null>(`http://localhost:3000/words?name=${w}`);
-  //}
+  getByNameObservable(w: string): Observable<Word | null> {
+    return this._http.get<Word | null>(`http://localhost:3000/words?name=${w}`);
+  }
+  // get all words (obervable).
+  getAllWordObservable(): Observable<Word[]> {
+    return this._http.get<Word[]>(`http://localhost:3000/words`);
+  }
+
 
   // get a word.
   async getByName(w: string): Promise<string | null> {

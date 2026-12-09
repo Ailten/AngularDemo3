@@ -1,0 +1,113 @@
+
+
+<h2>exo observable</h2>
+
+<div class="list-word">
+    <h3>case A</h3>
+
+    <!-- loop on obersabel (pipe async) -->
+    @for(word of wordsObs | async; track $index){
+        @if($index === 10){
+            <p>...</p>
+        }
+        @else if($index < 10) {
+            <p [style.margin.px]="0">{{ word.name }}</p>
+        }
+    }
+</div>
+
+<div class="list-word">
+    <h3>case B</h3>
+
+    <!-- loop on signal (casted from an observable) -->
+    @for(word of words(); track $index){
+        @if($index === 10){
+            <p>...</p>
+        }
+        @else if($index < 10) {
+            <p [style.margin.px]="0">{{ word.name }}</p>
+        }
+    }
+</div>
+
+<div class="list-word">
+    <h3>case C</h3>
+
+    <button (click)="askCallC()">Ask</button>
+
+    <!-- loop on signal (data set from the call of an observable http) -->
+    @for(word of wordsC(); track $index){
+        @if($index === 10){
+            <p>...</p>
+        }
+        @else if($index < 10) {
+            <p [style.margin.px]="0">{{ word.name }}</p>
+        }
+    }
+</div>
+
+<div class="list-word">
+    <h3>case D</h3>
+
+    <button (click)="askCallD()">Ask</button>
+
+    <!-- loop on signal (data set from the call of an observable http) -->
+    @for(word of wordsD(); track $index){
+        @if($index === 10){
+            <p>...</p>
+        }
+        @else if($index < 10) {
+            <p [style.margin.px]="0">{{ word.name }}</p>
+        }
+    }
+</div>
+
+
+<div class="list-word">
+    <h3>case E</h3>
+    
+    <button (click)="refreshE()">refresh</button>
+
+    <!-- based on an observable (refresh with a signal) -->
+    @for(word of wordsEObs | async; track $index){
+        @if($index === 10){
+            <p>...</p>
+        }
+        @else if($index < 10) {
+            <p [style.margin.px]="0">{{ word.name }}</p>
+        }
+    }
+</div>
+
+<div class="list-word">
+    <h3>case F</h3>
+    
+    <button (click)="refreshF()">refresh</button>
+
+    <!-- use ressource (httpRessource) -->
+    @for(word of wordsFRessource.value(); track $index){
+        @if($index === 10){
+            <p>...</p>
+        }
+        @else if($index < 10) {
+            <p [style.margin.px]="0">{{ word.name }}</p>
+        }
+    }
+</div>
+
+<div class="list-word">
+    <h3>case G</h3>
+    
+    <button (click)="refreshG()">refresh</button>
+
+    <!-- use ressource (httpRessource) -->
+    @for(word of wordsGHttpRessource.value(); track $index){
+        @if($index === 10){
+            <p>...</p>
+        }
+        @else if($index < 10) {
+            <p [style.margin.px]="0">{{ word.name }}</p>
+        }
+    }
+</div>
+

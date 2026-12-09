@@ -2,6 +2,8 @@ import { Component, inject, signal } from '@angular/core';
 import { InputWord } from './input-word/input-word';
 import { Words } from '../../services/words';
 import { LineWord } from './line-word/line-word';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-exo-wordle',
@@ -18,6 +20,8 @@ export class ExoWordle {
 
   // words already try.
   wordsTry = signal<WordLine[]>([]);
+
+  subscribe: Subscription|null = null;
 
   constructor(){
     this.newGame();
