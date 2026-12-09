@@ -69,7 +69,16 @@ export class ExoWordle {
     });
 
     // push new line.
-    this.wordsTry.update((w) => [...w, newWordTry])
+    this.wordsTry.update((w) => [...w, newWordTry]);
+
+    // check win.
+    let isWin = newWordTry.chars
+      .map((c) => c.color === 'green')
+      .filter((b) => !b)
+      .length === 0;
+    if(isWin){
+      alert('mot trouvé !');
+    }
 
   }
 
@@ -77,7 +86,8 @@ export class ExoWordle {
 
     // set a random word to guess.
     this._wordsService.getARandomWord()
-      .then((data) => {
+      .then(async (data) => {
+        data = this._wordsService.sanitizeWord(data);
         this.wordToGuess.set(data);
       });
 

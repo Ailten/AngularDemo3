@@ -31,17 +31,18 @@ export class InputWord {
     }
 
     // check if word is valid.
-    let wordGet = await this._wordService.getByName(w);
+    let wordGet = await this._wordService.getByName(w);  // can't comparat word in db.json (.json contains special char).
     if(wordGet === null){
-      this.invalidWord();
-      return;
+      console.log(`${w} is not in dj.json`);
+      //this.invalidWord();
+      //return;
     }
 
     // reset word input.
     this.word.set('');
 
     // send.
-    this.sendWord.emit(wordGet);
+    this.sendWord.emit(w);
 
   }
 
