@@ -1,10 +1,10 @@
 
-import { JsonPipe } from '@angular/common';
+
 import { Component, resource, signal } from '@angular/core';
 
 @Component({
   selector: 'app-exo-7',
-  imports: [JsonPipe],
+  imports: [],
   templateUrl: './exo-7.html',
   styleUrl: './exo-7.css',
 })
