@@ -18,6 +18,7 @@ import { isUserLogGuard } from '../components/guards/is-user-log-guard';
 import { ExoWordle } from '../components/pages/exo-wordle/exo-wordle';
 import { ExoObservable } from '../components/pages/exo-observable/exo-observable';
 import { Pokedex } from '../components/pages/pokedex/pokedex';
+import { PokemonIndexDetails } from '../components/pages/pokemon-index-details/pokemon-index-details';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -43,6 +44,11 @@ export const routes: Routes = [
             { path: 'exo-pokedex', component: Pokedex },
         ],
     },
-
+    {
+        path: 'pokemon',
+        children: [
+            { path: ':id', component: PokemonIndexDetails },  // route with parameter.  'http://localhost:4200/pokemon/1'
+        ],
+    },
     { path: 'gambling', component: Gambling },
 ];

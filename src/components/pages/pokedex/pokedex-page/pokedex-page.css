@@ -31,8 +31,18 @@
 }
 .page-nav > input[type="button"].nav-page{
     width: 20%;
-    /*color: red;
-    background-color: rgb(216, 216, 86);*/
+
+    color: red;
+    background-color: rgba(255, 255, 255, 0.425);
+    border: 1px solid red;
+    outline-color: rgba(255, 0, 0, 0.267);
+}
+.page-nav > input[type="button"].nav-page:not([disabled]):hover{
+    background-color: rgb(255, 255, 82);
+}
+.page-nav > input[type="button"].nav-page[disabled]{
+    opacity: 0.3;
+    border: 1px solid red !important;
 }
 .page-nav > div{
     width: 60%;
