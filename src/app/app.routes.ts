@@ -19,6 +19,8 @@ import { ExoWordle } from '../components/pages/exo-wordle/exo-wordle';
 import { ExoObservable } from '../components/pages/exo-observable/exo-observable';
 import { Pokedex } from '../components/pages/pokedex/pokedex';
 import { PokemonIndexDetails } from '../components/pages/pokemon-index-details/pokemon-index-details';
+import { PokemonIndexDetailsV2 } from '../components/pages/pokemon-index-details-v2/pokemon-index-details-v2';
+import { getPokemonByIdResolver } from '../components/resolvers/get-pokemon-by-id-resolver';
 
 export const routes: Routes = [
     { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -48,6 +50,16 @@ export const routes: Routes = [
         path: 'pokemon',
         children: [
             { path: ':id', component: PokemonIndexDetails },  // route with parameter.  'http://localhost:4200/pokemon/1'
+        ],
+    },
+    {
+        path: 'pokemon-v2',
+        children: [
+            {    // route with parameter.  'http://localhost:4200/pokemon-v2/1'
+                path: ':id', 
+                component: PokemonIndexDetailsV2, 
+                resolve: { pokemonDetails: getPokemonByIdResolver }  // use a resolver for this route (to load element).
+            },
         ],
     },
     { path: 'gambling', component: Gambling },

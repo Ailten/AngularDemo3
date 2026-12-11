@@ -1,0 +1,22 @@
+
+.pokedex-container{
+    width: 40%;
+    height: calc(40% + 20px);
+    margin: auto;
+    margin-bottom: 20px;
+    background-color: #ffff85;
+    border: 2px solid red;
+    border-radius: 12px;
+    padding: 5px;
+}
+
+
+/* pokedex block */
+app-pokedex-details
+{
+    height: 100%;
+
+    border-radius: 5px;
+    padding: 5px;
+}
+

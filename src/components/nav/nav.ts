@@ -38,6 +38,7 @@ export class Nav implements OnInit{
       {route: 'exercices/exo-observable' , name:'exo observable'},
       {route: 'exercices/exo-pokedex' , name:'pokedex'},
       {route: 'pokemon/1' , name:'pokemon-id-1'},  // sending an id by url.
+      {route: 'pokemon-v2/1' , name:'pokemon-v2-id-1'},  // same, with resolver.
 
       {route: 'gambling'          , name:'gambling'},
     ];
