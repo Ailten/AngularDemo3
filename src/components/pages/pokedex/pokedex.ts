@@ -1,9 +1,11 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, effect, inject, signal, WritableSignal } from '@angular/core';
 import { Pokemon } from '../../services/pokemon';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { PokemonSpan } from './pokemon-span/pokemon-span';
 import { PokedexPage } from './pokedex-page/pokedex-page';
 import { PokedexDetails } from './pokedex-details/pokedex-details';
+import { firstValueFrom, forkJoin, map, switchMap } from 'rxjs';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-pokedex',
