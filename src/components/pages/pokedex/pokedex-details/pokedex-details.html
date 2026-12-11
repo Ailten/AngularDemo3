@@ -4,7 +4,9 @@
     @let pokemonDetailsNN = pokemonDetails()!;
 
     <!-- sprite -->
-    <div class="pokemon-sprite" [style.background-image]="`url(${pokemonDetailsNN.sprites.front_default})`">
+    <div class="pokemon-sprite" [style.background-image]="
+        `url(${pokemonDetailsNN.sprites.front_default})` + ', ' +
+        'radial-gradient(rgba(255, 255, 255, 0.425) 50%, #f005 50%, #0000 70%)'">
 
         <!-- name -->
         <div class="pokemon-name">
@@ -27,7 +29,7 @@
     </div>
 
     @for(stat of pokemonDetailsNN.stats; track $index){
-        <div class="stat">
+        <div class="stat" [attr.title]="`${stat.base_stat} / 255`">
             <div class="stat-name">{{ stat.stat.name }} :</div>
             <div class="stat-bar">
                 <app-stats-bar

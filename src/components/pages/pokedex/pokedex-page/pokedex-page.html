@@ -6,7 +6,8 @@
         <!-- [style.background-image]="pokemon.sprite" -->
         <div class="pokemon-tile"
             [style.background-image]="`url(${pokemon.details?.sprites?.front_default})`"
-            (click)="selectAPokemon.emit(pokemon.details ?? pokemon.url)"
+            (click)="selectAPokemonClick(pokemon.details ?? pokemon.url)"
+            [class.is-pokemon-selected]="idPokemonSelected() === pokemon.details?.id"
         >
 
             <div class="pokemon-name">

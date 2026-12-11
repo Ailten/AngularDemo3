@@ -17,6 +17,7 @@
     background-size: 100%;
     /*background-position: 50% 50%;*/
     background-repeat: no-repeat;
+    border-radius: 10px;
 
     border-bottom: 2px solid transparent;
     border-image: linear-gradient(to right, #f000 0%, red 20%, red 80%, #f000 100%);

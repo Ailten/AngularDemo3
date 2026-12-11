@@ -28,7 +28,6 @@ app-pokedex-page,
 app-pokedex-details
 {
     width: 50%;
-    height: stretch;
     display: inline-block;
 
     /* background-color: #ffffff57; */

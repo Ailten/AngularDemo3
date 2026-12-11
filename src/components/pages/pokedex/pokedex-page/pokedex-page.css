@@ -17,6 +17,10 @@
     background-color: rgb(255, 255, 82);
     background-size: 120%;
 }
+.pokemon-tile:active,
+.pokemon-tile.is-pokemon-selected{
+    box-shadow: 0px 0px 8px #d50000 inset;
+}
 
 .pokemon-name{
     font-size: 1.4vw;
