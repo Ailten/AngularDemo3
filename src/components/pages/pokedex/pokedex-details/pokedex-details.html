@@ -3,13 +3,40 @@
 @if(pokemonDetails()){
     @let pokemonDetailsNN = pokemonDetails()!;
 
-    <div class="pokemon-name">
-        <app-pokemon-span
-            [text]="pokemonDetailsNN.name"
-        ></app-pokemon-span>
+    <!-- sprite -->
+    <div class="pokemon-sprite" [style.background-image]="`url(${pokemonDetailsNN.sprites.front_default})`">
+
+        <!-- name -->
+        <div class="pokemon-name">
+            <app-pokemon-span
+                [text]="pokemonDetailsNN.name"
+            ></app-pokemon-span>
+        </div>
+
+        <!-- types -->
+        <div class="pokemon-types">
+            @for(type of pokemonDetailsNN.types; track $index){
+                @if(type.type.details){
+                    <img 
+                        [src]="type.type.details.sprites['generation-iii'].emerald.name_icon"
+                    />
+                }
+            }
+        </div>
+
     </div>
 
-    <!-- TODO : print type, stats, ...-->
+    @for(stat of pokemonDetailsNN.stats; track $index){
+        <div class="stat">
+            <div class="stat-name">{{ stat.stat.name }} :</div>
+            <div class="stat-bar">
+                <app-stats-bar
+                    [progress]="stat.base_stat / 255"
+                >
+                </app-stats-bar>
+            </div>
+        </div>
+    }
 
 }
 @else {

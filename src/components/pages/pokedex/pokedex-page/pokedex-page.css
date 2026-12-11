@@ -11,6 +11,7 @@
     background-size: 100%;
     background-color: rgba(255, 255, 255, 0.425);
     background-position: 50% 50%;
+    background-repeat: no-repeat;
 }
 .pokemon-tile:hover{
     background-color: rgb(255, 255, 82);

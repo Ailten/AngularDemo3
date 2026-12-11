@@ -1,0 +1,13 @@
+
+.bar{
+    height: 5px;
+    border: 1px red solid;
+    border-radius: 3px;
+    background-color: #ffffc9;
+    margin: 2px 0;
+}
+
+.fill{
+    height: 5px;
+    background-color: #f55;
+}

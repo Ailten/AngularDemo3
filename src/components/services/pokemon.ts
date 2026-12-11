@@ -9,7 +9,7 @@ import { firstValueFrom, forkJoin, map, Observable, of, switchMap } from 'rxjs';
 export class Pokemon {
 
   private readonly _http = inject(HttpClient);
-  private readonly _url = `https://pokeapi.co/api/v2/pokemon/`;
+  private readonly _url = `https://pokeapi.co/api/v2/`;
   getUrl() { return this._url; };  // get url.
 
 
@@ -17,7 +17,7 @@ export class Pokemon {
   // ------> get pages.
 
   getPokemonsPageDefault(): Observable<PokemonsPage>{
-    return this._http.get<PokemonsPage>(this._url);
+    return this._http.get<PokemonsPage>(`${this._url}pokemon/`);
   }
   getPokemonsPage(pageNum: number=1, quantityByPage: number=20): Observable<PokemonsPage>{
 
@@ -25,7 +25,7 @@ export class Pokemon {
     let limit = quantityByPage;  // how many pokemon take.
 
     // ask a specific page.
-    return this._http.get<PokemonsPage>(`${this._url}?offset=${offset}&limit=${limit}`);
+    return this._http.get<PokemonsPage>(`${this._url}pokemon/?offset=${offset}&limit=${limit}`);
 
   }
   getPokemonPageByUrl(url: string | null = null): Observable<PokemonsPage | undefined>{
@@ -63,7 +63,7 @@ export class Pokemon {
               return forkJoin(pkmPage.results.map(pkmNameUrl =>  // map for eatch PokemonNameUrl.
 
                 // call get.
-                this.getPokemonDetailsByUrl(pkmNameUrl.url)
+                this.getPokemonDetailsByUrlWithTypeSprite(pkmNameUrl.url)
                   .pipe(map(pkmnDetails => {  // re-build PokemonNameUrl (with parameter details).
                     let newPkmNameUrl = {...pkmnDetails} as PokemonNameUrl;
                     newPkmNameUrl.details = pkmnDetails;
@@ -85,7 +85,7 @@ export class Pokemon {
   // ------> get pokemon details.
 
   getPokemonDetailsById(id: number){
-    return this._http.get<PokemonDetails|undefined>(`${this._url}/${id}/`);
+    return this._http.get<PokemonDetails|undefined>(`${this._url}pokemon/${id}/`);
   }
   getPokemonDetailsByUrl(url: string | null = null): Observable<PokemonDetails | undefined>{
 
@@ -99,12 +99,61 @@ export class Pokemon {
     return this._http.get<PokemonDetails|undefined>(url);
 
   }
+  getPokemonDetailsByUrlWithTypeSprite(url: string | null = null): Observable<PokemonDetails | undefined>{
+
+    if (
+      url === null ||
+      !url.startsWith(this._url)
+    ){
+      return of(undefined);
+    }
+
+    return this._http.get<PokemonDetails|undefined>(url)
+      .pipe(switchMap(pkmDetails => {  // un-fold PokemonDetails. <A>
+
+        if(pkmDetails === undefined)
+          return of(undefined);
+
+        return forkJoin(pkmDetails.types.map(pkmType => {  // un-fold for eatch PokemonType. <B>
+
+          return this.getPokemonTypeDetails(pkmType.type.url)  // get PokemonTypeDetails. <get C/>
+            .pipe(map(pkmnTypeDetails => {  // re-fold PokemonType. </B>
+              let newpkmType = {...pkmType} as PokemonTypes;
+              newpkmType.type.details = pkmnTypeDetails;
+              return newpkmType;
+            }));
+
+        })).pipe(map((pkmTypes => {  // re-fold PokemonDetails </A>
+          let newpkmDetails = {...pkmDetails} as PokemonDetails;
+          newpkmDetails.types = pkmTypes;
+          return newpkmDetails;
+        })));
+
+      }));
+
+  }
   getPokemonDetailsBySignalUrl(signalUrl: WritableSignal<string|undefined>){ // the observable returned is updated when the signal send change.
     return toObservable(signalUrl).pipe(  //  return an observable based on signal send.
       switchMap(url => {
         return this.getPokemonDetailsByUrl(url);
       })
     );
+  }
+
+
+  // ------> get pokemon type détails.
+
+  getPokemonTypeDetails(url: string): Observable<PokemonTypeDetails | undefined>{
+
+    if (
+      url === null ||
+      !url.startsWith(this._url)
+    ){
+      return of(undefined);
+    }
+
+    return this._http.get<PokemonTypeDetails|undefined>(url);
+
   }
 
 }

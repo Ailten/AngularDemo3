@@ -18,7 +18,7 @@ export class Pokedex {
 
 
   // signal for the url page (by default, use default url API, so default page 1).
-  urlPage = signal<string>(`${this._pokemonService.getUrl()}?offset=0&limit=12`)
+  urlPage = signal<string>(`${this._pokemonService.getUrl()}pokemon/?offset=0&limit=12`);
   // get observable PokemonsPage (using a signal as parameter url, so the observable can be re-call automatically by editing url signal).
   pokemonsPageObs = this._pokemonService.getPokemonPageBySignalUrlWithSprites(this.urlPage);  // TODO: add sprite to eatch pokemon on pages.
   // map observable value on a signal.
